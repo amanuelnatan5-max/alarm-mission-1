@@ -1,0 +1,18 @@
+node_modules/
+dist/
+*.local
+
+# Android & Gradle build outputs
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+captures/
+.cxx/
+*.apk
+*.aab
+*.jks
+*.keystore
+app/src/main/assets/pose_landmarker_lite.task

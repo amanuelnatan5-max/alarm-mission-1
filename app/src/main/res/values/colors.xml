@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mission_black">#050506</color>
+    <color name="mission_charcoal">#111215</color>
+    <color name="mission_red">#D92B2B</color>
+    <color name="mission_white">#F5F6F8</color>
+</resources>

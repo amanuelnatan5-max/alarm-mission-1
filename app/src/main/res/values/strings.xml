@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mission Alarm</string>
+    <string name="alarm_channel_name">Strict Mission Alarms</string>
+    <string name="alarm_channel_description">High-priority full-screen alarm notifications that remain active until all morning missions are completed.</string>
+</resources>
