@@ -23,9 +23,8 @@ class PushUpRepCounterTest {
         // At 180 deg elbow is collinear; at 90 deg elbow juts backward (+x)
         val elbowOffsetX = when {
             elbowAngleDegrees >= 165f -> 0.01f
-            elbowAngleDegrees >= 130f -> 0.06f
-            elbowAngleDegrees >= 108f -> 0.12f
-            else -> 0.20f
+            elbowAngleDegrees >= 120f -> 0.11f // ~111 deg: enters DESCENDING (<136) without hitting bottom (<=102)
+            else -> 0.20f                      // ~77 deg: reaches bottom depth
         }
         val elbow = PoseLandmarkPoint(
             x = 0.35f + elbowOffsetX,

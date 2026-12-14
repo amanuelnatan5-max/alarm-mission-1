@@ -110,7 +110,7 @@ class AlarmForegroundService : Service() {
                             isTestRun = snapshot.isTestRun,
                             currentStepIndex = snapshot.stepIndex,
                             currentReps = snapshot.currentReps,
-                            sessionStartMillis = snapshot.startedAtMillis
+                            sessionStartedAtMillis = snapshot.startedAtMillis
                         )
                         beginAlerting(config)
                         launchMissionActivity()
