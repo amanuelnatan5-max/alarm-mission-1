@@ -1,5 +1,14 @@
 package com.missionalarm.app.ui.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.align
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -13,6 +22,7 @@ import com.missionalarm.app.ui.screens.AlarmSettingsScreen
 import com.missionalarm.app.ui.screens.CompletionScreen
 import com.missionalarm.app.ui.screens.HistoryScreen
 import com.missionalarm.app.ui.screens.HomeDashboardScreen
+import com.missionalarm.app.ui.screens.WorkoutScreen
 import com.missionalarm.app.ui.screens.PermissionsSetupScreen
 import com.missionalarm.app.ui.viewmodel.ActiveMissionViewModel
 import com.missionalarm.app.ui.viewmodel.HistoryViewModel
@@ -27,6 +37,7 @@ object NavRoutes {
     const val PERMISSIONS = "permissions"
     const val ACTIVE_MISSION = "active_mission"
     const val COMPLETION = "completion"
+    const val WORKOUT = "workout"
 }
 
 @Composable
@@ -61,6 +72,7 @@ fun MissionAlarmNavHost() {
         startDestination = NavRoutes.HOME
     ) {
         composable(NavRoutes.HOME) {
+            Box(Modifier.fillMaxSize()) {
             HomeDashboardScreen(
                 state = homeState,
                 permissions = permissionsState,
@@ -73,7 +85,11 @@ fun MissionAlarmNavHost() {
                 onOpenHistory = { navController.navigate(NavRoutes.HISTORY) },
                 onOpenPermissions = { navController.navigate(NavRoutes.PERMISSIONS) }
             )
+            Button(onClick = { navController.navigate(NavRoutes.WORKOUT) }, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 12.dp)) { Text("2027 WORKOUT") }
+            }
         }
+
+        composable(NavRoutes.WORKOUT) { WorkoutScreen(onBack = { navController.popBackStack() }) }
 
         composable(NavRoutes.SETTINGS) {
             val config by settingsVm.config.collectAsStateWithLifecycle()
